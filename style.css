@@ -6,8 +6,6 @@
   --accent-glow: rgba(217, 43, 43, 0.5);
   --text-main: #f7f3ee;
   --text-muted: #c9b5aa;
-  --card-bg: rgba(18, 7, 8, 0.82);
-  --card-border: rgba(217, 75, 58, 0.34);
 
   /* Atur angka 1600px ini jika masih ingin lebih besar/kecil */
   --logo-w: min(1600px, 145vw, 195vh);
@@ -95,66 +93,68 @@ body {
   text-shadow: 0 0 18px var(--accent-glow);
 }
 
-/* Countdown */
+/* Countdown Tanpa Kotak */
 .countdown {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.5vw, 18px);
+  gap: clamp(10px, 2vw, 26px);
   flex-wrap: nowrap;
   width: 100%;
 }
 
 .time-box {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  width: clamp(92px, 15vw, 148px);
-  padding: clamp(18px, 2.8vw, 26px) 12px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.65),
-    inset 0 0 22px rgba(217, 43, 43, 0.1);
-  transition:
-    transform 0.2s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.time-box.tick-pulse {
-  transform: scale(1.03);
-  border-color: rgba(240, 190, 111, 0.85);
-  box-shadow:
-    0 0 28px rgba(217, 43, 43, 0.55),
-    0 0 14px rgba(240, 190, 111, 0.35),
-    inset 0 0 22px rgba(240, 190, 111, 0.14);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  width: clamp(78px, 14vw, 136px);
+  padding: 6px 4px;
+  box-shadow: none;
 }
 
 .number {
   display: block;
-  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-size: clamp(2.2rem, 5.2vw, 3.9rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--text-main);
-  text-shadow: 0 0 16px rgba(240, 190, 111, 0.28);
+  text-shadow:
+    0 0 18px rgba(240, 190, 111, 0.3),
+    0 4px 14px rgba(0, 0, 0, 0.85);
+  transition:
+    transform 0.2s ease,
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+/* Efek denyut langsung di angka detik, tanpa memunculkan kotak */
+.time-box.tick-pulse .number {
+  transform: scale(1.06);
+  color: #fff6e6;
+  text-shadow:
+    0 0 24px rgba(240, 190, 111, 0.7),
+    0 0 14px rgba(217, 43, 43, 0.65);
 }
 
 .label {
   display: block;
   margin-top: 10px;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--accent-gold);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 .separator {
-  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 300;
+  line-height: 1;
   color: rgba(240, 190, 111, 0.55);
+  text-shadow: 0 0 14px rgba(217, 43, 43, 0.45);
+  margin-bottom: 22px;
   -webkit-user-select: none;
   user-select: none;
   flex-shrink: 0;
@@ -190,7 +190,7 @@ body {
   .countdown {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 20px 12px;
   }
 
   .time-box {
